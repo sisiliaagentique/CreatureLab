@@ -1,0 +1,60 @@
+*{box-sizing:border-box}
+:root{font:14px "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;color:#15232b;font-variant-numeric:tabular-nums;--line:#dce1e0;--muted:#53646b;--green:#00695c}
+body{margin:0}
+main{height:100dvh;min-height:630px;display:grid;grid-template-rows:66px 1fr 38px;max-width:2100px;margin:auto;padding:0 24px}
+header,footer,.brand,.transport,.tools,.overlay,.tag,small,button{display:flex;align-items:center}
+header{gap:20px}
+.brand{font-size:21px;font-weight:720;letter-spacing:-.9px;gap:9px}
+.brand svg,small svg{color:var(--green)}
+.crumb{padding-left:20px;border-left:1px solid #c6cecb;color:var(--muted)}
+.build,small,.tag{font:600 11px/1.4 'Consolas','SFMono-Regular',monospace;text-transform:uppercase;letter-spacing:1.1px;gap:8px}
+.build{margin-left:auto;color:var(--muted)}
+section{display:grid;grid-template-columns:1fr clamp(282px,24vw,348px);gap:14px;min-height:0}
+article,aside{overflow:hidden;border:1px solid #d5dcda;border-radius:16px;background:#fff;box-shadow:0 2px 3px #162c3410}
+article{display:grid;grid-template-rows:minmax(0,1fr) 70px}
+.stage,.viewport{position:relative;background:#dce5e6}
+.viewport{position:absolute;inset:0;overflow:hidden}
+canvas{display:block;cursor:grab}canvas:active{cursor:grabbing}
+.overlay{position:absolute;top:18px;left:18px;right:18px;justify-content:space-between;pointer-events:none}
+.tag,.tools,.legend,.scale{border-radius:8px;background:#ffffffdf;padding:9px 13px}
+.tag{color:#24434a}
+i{border-radius:50%;width:7px;height:7px;background:#a35b17}
+.on{background:#00846a;box-shadow:0 0 0 3px #09885c1c}
+.bad{background:#ba2c18}
+.tools{padding:3px;pointer-events:auto}
+button,select{cursor:pointer;background:transparent;color:inherit;border:0;border-radius:8px;justify-content:center;height:35px;min-width:35px;font:inherit}
+button:disabled{opacity:.35;cursor:default}
+button:hover:not(:disabled),button[aria-pressed=true]{background:#e2eeea;color:var(--green)}
+:focus-visible{outline:3px solid #127fcb}
+.legend,.scale{position:absolute;bottom:15px;left:18px;font-size:12px;color:#405159;padding:6px 9px}
+.scale{left:auto;right:18px}
+.transport{gap:6px;padding:0 18px;font-size:13px}
+.primary{border-radius:50%;background:#102e2e;color:white;width:41px;height:41px;flex-shrink:0}
+.primary:hover:not(:disabled){background:var(--green);color:white}
+.transport strong{min-width:70px;margin:0 8px;font:600 14px Consolas,monospace}
+input{accent-color:var(--green);flex:1;min-width:50px;cursor:pointer}
+select{font-weight:600;margin-left:10px}
+aside{display:flex;flex-direction:column;overflow:auto}
+aside>div{padding:20px 22px}
+aside>div+div{border-top:1px solid var(--line)}
+small{color:var(--green)}
+h1{font-size:clamp(23px,2.1vw,30px);letter-spacing:-1px;margin:8px 0 4px;line-height:1.1}
+p,dt,.head{font-size:13px;color:var(--muted);margin:0}
+.readings{display:grid;grid-template-columns:1.25fr 1fr;gap:6px}
+.readings p{font-size:12px;margin-bottom:5px}
+b{font-size:25px;font-weight:600;letter-spacing:-.7px}
+em{font:14px "Segoe UI",sans-serif;color:var(--muted)}
+.row{display:grid;grid-template-columns:1.6fr 1fr .8fr;gap:5px;padding:9px 0;font-size:13px}
+.row+.row{border-top:1px solid #edf0ef}
+.row span:not(:first-child){text-align:right;font-family:Consolas,monospace}
+.head{font-size:11px;margin-top:8px}
+.info{background:#f8faf9;flex-grow:1}
+dl{display:grid;grid-template-columns:auto auto;gap:8px;margin:13px 0 0}
+dd{text-align:right;margin:0;font:13px Consolas,monospace}
+footer{justify-content:space-between;color:var(--muted);font-size:12px}
+[role=alert]{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;border-radius:12px;padding:24px;min-width:280px}
+[role=alert] p{margin:10px 0;overflow-wrap:anywhere}
+[role=alert] button{background:#dcf2ea;padding:0 12px}
+@media(max-height:760px){aside>div{padding:14px 18px}.row{padding:6px 0}dl{gap:5px}main{grid-template-rows:56px 1fr 35px}}
+@media(max-width:850px){main{padding:0 12px}.scale,.crumb{display:none}.transport{padding:0 8px;gap:1px}.transport strong{margin:0 4px}.transport label{display:none}}
+@media(max-width:710px){main{height:auto;display:block}header{height:58px}section{display:block}article{height:65vh;min-height:350px;margin-bottom:12px}.transport strong{font-size:12px;min-width:53px}footer{flex-wrap:wrap;gap:6px;padding:14px 0}.legend{font-size:11px}.build{font-size:9px}}
